@@ -1,0 +1,28 @@
+{
+  "name": "aero-jobs",
+  "version": "0.1.0",
+  "description": "Scheduled and on-demand jobs with retries, timeouts and cancellation for Aero",
+  "type": "module",
+  "private": true,
+  "exports": "./src/index.js",
+  "bin": {
+    "aero-jobs": "./src/cli.js"
+  },
+  "scripts": {
+    "start": "node src/cli.js",
+    "demo": "node src/cli.js --config examples/jobs.json",
+    "test": "node --test",
+    "check": "npm test"
+  },
+  "dependencies": {
+    "aero-shell-runtime": "file:../shell"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aero-devops/jobs.git"
+  },
+  "license": "MIT"
+}

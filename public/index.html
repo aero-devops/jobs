@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080808">
+    <meta name="description" content="Aero Jobs runs work on a schedule or on request, retries what fails and cancels it when asked.">
+    <title>Aero Jobs</title>
+    <link rel="icon" href="/favicon.png">
+    <link rel="stylesheet" href="/fonts.css">
+    <link rel="stylesheet" href="/style.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <div class="layout">
+      <header class="topbar">
+        <img src="/favicon.png" alt="Aero" width="32" height="32">
+        <div class="summary" aria-live="polite"><span id="job-count">0 jobs</span><span id="active-count">0 running</span><span id="server-time">Loading</span></div>
+      </header>
+      <main>
+        <section class="intro" aria-labelledby="page-title">
+          <h1 id="page-title">Jobs</h1>
+          <p>Work that runs on a schedule or on request. Each attempt is a ring of smoke fired from the left: it forms while the attempt runs, then drifts right as it ages. A ring that failed breaks up and the next one is its retry; a cancelled ring collapses.</p>
+        </section>
+        <div id="message" role="status" aria-live="polite"></div>
+        <section class="events" aria-labelledby="events-title">
+          <h2 id="events-title">Events</h2>
+          <pre id="events" aria-label="Recent events"></pre>
+        </section>
+        <div id="jobs" class="jobs"></div>
+      </main>
+      <footer><span>127.0.0.1 only</span><span>Run history is kept in memory and cleared when Jobs exits.</span></footer>
+    </div>
+  </body>
+</html>

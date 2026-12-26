@@ -1,0 +1,30 @@
+{
+  "jobs": [
+    {
+      "name": "backup",
+      "command": "node",
+      "args": ["work.mjs", "4"],
+      "every": "20s"
+    },
+    {
+      "name": "sync",
+      "command": "node",
+      "args": ["work.mjs", "2", "--fail-until", "3"],
+      "every": "30s",
+      "retry": { "attempts": 4, "backoff": "2s", "factor": 2 }
+    },
+    {
+      "name": "report",
+      "command": "node",
+      "args": ["work.mjs", "1"],
+      "cron": "* * * * *"
+    },
+    {
+      "name": "rebuild",
+      "command": "node",
+      "args": ["work.mjs", "90"],
+      "timeout": "40s",
+      "grace": "2s"
+    }
+  ]
+}
